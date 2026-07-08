@@ -229,10 +229,11 @@ class util {
      */
     public static function get_tiles_palette() {
         $palette = [];
-        for ($i = 1; $i <= 10; $i++) {
+        $numberofcolours = (int)get_config('format_tiles', 'numberofcolours') ?: 10;
+        for ($i = 1; $i <= $numberofcolours; $i++) {
             $colourname = get_config('format_tiles', 'colourname' . $i);
             $tilecolour = get_config('format_tiles', 'tilecolour' . $i);
-            if ($tilecolour != '' && $tilecolour != '#000') {
+            if ($tilecolour != '' && $tilecolour != '#000' && $tilecolour != '#000000') {
                 $palette[$tilecolour] = $colourname;
             }
         }

@@ -51,16 +51,28 @@ if ($ADMIN->fulltree) {
     $default = 0;
     $page->add(new admin_setting_configcheckbox($name, $title, $description, $default));
 
+    // How many colours are available in the palette (colour pickers below adjust to match).
+    $name = 'format_tiles/numberofcolours';
+    $title = get_string('numberofcolours', 'format_tiles');
+    $description = get_string('numberofcolours_desc', 'format_tiles');
+    $choices = [];
+    for ($i = 1; $i <= 20; $i++) {
+        $choices[(string)$i] = (string)$i;
+    }
+    $page->add(new admin_setting_configselect($name, $title, $description, "6", $choices));
+
     $brandcolourdefaults = [
-        '#1670CC' => get_string('colourblue', 'format_tiles'),
-        '#00A9CE' => get_string('colourlightblue', 'format_tiles'),
-        '#7A9A01' => get_string('colourgreen', 'format_tiles'),
-        '#009681' => get_string('colourdarkgreen', 'format_tiles'),
-        '#D13C3C' => get_string('colourred', 'format_tiles'),
-        '#772583' => get_string('colourpurple', 'format_tiles'),
+        1 => ['#1670CC', get_string('colourblue', 'format_tiles')],
+        2 => ['#00A9CE', get_string('colourlightblue', 'format_tiles')],
+        3 => ['#7A9A01', get_string('colourgreen', 'format_tiles')],
+        4 => ['#009681', get_string('colourdarkgreen', 'format_tiles')],
+        5 => ['#D13C3C', get_string('colourred', 'format_tiles')],
+        6 => ['#772583', get_string('colourpurple', 'format_tiles')],
     ];
-    $colournumber = 1;
-    foreach ($brandcolourdefaults as $hex => $displayname) {
+    $numberofcolours = (int)get_config('format_tiles', 'numberofcolours') ?: count($brandcolourdefaults);
+    for ($colournumber = 1; $colournumber <= $numberofcolours; $colournumber++) {
+        // Extra colours beyond the shipped defaults start as black (i.e. disabled) until the admin picks a colour.
+        [$hex, $displayname] = $brandcolourdefaults[$colournumber] ?? ['#000000', ''];
         $title = get_string('brandcolour', 'format_tiles') . ' ' . $colournumber;
         if ($colournumber === 1) {
             $title .= " - " . get_string('defaulttilecolour', 'format_tiles');
@@ -97,7 +109,6 @@ if ($ADMIN->fulltree) {
             30
         );
         $page->add($setting);
-        $colournumber++;
     }
 
     $settingscategory->add($page);
