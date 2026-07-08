@@ -194,10 +194,10 @@ if ($ADMIN->fulltree) {
         )
     );
 
-    $opacities = [0.3, 0.2, 0.1, 0];
+    $opacities = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0];
     $choices = [];
     foreach ($opacities as $op) {
-        $choices[(string)$op] = (string)($op * 100) . "%";
+        $choices[(string)$op] = round($op * 100) . "%";
     }
     $setting = new admin_setting_configselect(
         'format_tiles/phototiletitletransarency',
