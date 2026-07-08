@@ -234,7 +234,9 @@ class util {
             $colourname = get_config('format_tiles', 'colourname' . $i);
             $tilecolour = get_config('format_tiles', 'tilecolour' . $i);
             if ($tilecolour != '' && $tilecolour != '#000' && $tilecolour != '#000000') {
-                $palette[$tilecolour] = $colourname;
+                // If the admin has not named the colour, fall back to its hex code.
+                // (The name is used as the option label and swatch tooltip on the course settings form).
+                $palette[$tilecolour] = $colourname ?: $tilecolour;
             }
         }
         return $palette;
